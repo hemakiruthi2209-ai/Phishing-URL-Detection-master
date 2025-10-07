@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(#141e30, #243b55);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .video-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+      }
+      video {
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+      }
+      .login-box {
+        background: rgba(0, 0, 0, 0.7);
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
+        text-align: center;
+        width: 100%;
+        max-width: 400px;
+      }
+      .login-box h2 {
+        color: #fff;
+        margin-bottom: 30px;
+      }
+      .user-box {
+        position: relative;
+        margin-bottom: 30px;
+      }
+      .user-box input {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        color: #fff;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #fff;
+        outline: none;
+      }
+      .user-box label {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        color: #aaa;
+        font-size: 16px;
+        transition: 0.5s;
+      }
+      .user-box input:focus ~ label,
+      .user-box input:valid ~ label {
+        top: -15px;
+        left: 0;
+        color: #03e9f4;
+        font-size: 12px;
+      }
+      .login-box button {
+        background: black;
+        color: #03e9f4;
+        padding: 10px 20px;
+        font-size: 16px;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 100%;
+      }
+      .login-box button:hover {
+        background: #03e9f4;
+        color: #fff;
+        box-shadow: 0 0 10px #03e9f4;
+      }
+      .signup-link {
+        display: block;
+        margin-top: 15px;
+        color: white;
+        text-decoration: none;
+      }
+      .signup-link:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="video-container">
+      <video autoplay muted loop>
+        <source src="{{ url_for('static', filename='video.mp4') }}" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <div class="login-box">
+      <h2>LOG IN</h2>
+      <form action="/signin" method="post">
+        <div class="user-box">
+          <input type="text" name="user" required autocomplete="off" />
+          <label>Username</label>
+        </div>
+        <div class="user-box">
+          <input type="password" name="password" required autocomplete="off" />
+          <label>Password</label>
+        </div>
+        <button type="submit">LOG IN</button>
+      </form>
+      <a class="signup-link" href="/logon">SIGN UP</a>
+    </div>
+  </body>
+</html>
